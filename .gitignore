@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# uv / virtualenv
+.venv/
+
+# Left out of the public repo (testbed plan 2.4 step 1): the paths the testbed's tools/publish/left_out.txt
+# lists for this repo, then the agent records. Each is anchored at the repo root, so a file or folder of the
+# same name elsewhere in the tree is not ignored. Ignoring untracks nothing; the fresh first commit leaves
+# them out. The testbed's tools/lanes/check_left_out_links.py fails when a listed path is not ignored here.
+/docs/2026-08-*.md
+/docs/plans/
+/docs/specs/
+/.soul
+/witness.md
+/ideas.md
+/mind.md
+/upstream.md
+/amendments/
+/findings/
+/CLAUDE.local.md

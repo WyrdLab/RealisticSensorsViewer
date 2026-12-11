@@ -1,0 +1,106 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rsviewer"
+version = "0.1.0"
+description = "Results viewer for RealisticSensors captures — stream-first inspection"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0 OR MIT"
+license-files = ["LICENSE-APACHE", "LICENSE-MIT", "COPYRIGHT", "NOTICE"]
+authors = [{ name = "Scott Greenwood" }]
+keywords = ["sensors", "simulation", "unreal-engine", "viewer", "lidar",
+            "thermal", "depth", "segmentation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "numpy",
+    "Pillow",
+    "OpenEXR",
+    # colormaps: io/render.py renders float streams through them, and
+    # server/routes_session.py validates a requested cmap against the
+    # registry. Undeclared until
+    # 2026-08-18 — it arrived transitively through rsforge, and dropping that
+    # dependency is what surfaced it (clean `uv sync`: 14 failed).
+    "matplotlib",
+]
+# NOT a dependency: rsforge. It supplies ONE optional capability — classifying
+# a capture folder into a canonical sensor kind — and the viewer resolves it
+# itself at runtime (adapter.py, R6): installed package, then --provider-path,
+# then a sibling checkout, then bare streams. Declaring it here would be a
+# dependency no public package index can resolve, for 177 stdlib-only lines whose
+# own install pulls numba, OpenCV, matplotlib and h5py.
+
+[dependency-groups]
+# What the suite and its gates need; `uv run` and `uv sync` install it by default. The gate tools are pinned:
+# a newer mypy, ruff or pydoclint can turn a gate red with no code change, so move a pin on purpose.
+dev = [
+    "pytest>=9.0.2",
+    "httpx",
+    "mypy==2.4.0",
+    "ruff==0.17.0",
+    "pydoclint==0.11.1",
+]
+
+[project.scripts]
+rsview = "rsviewer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rsviewer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+# The gate (phase 1 review #46): zero errors at default strictness, run as
+# the command AGENTS.md's standing rule 2 lists beside the suite.
+[tool.mypy]
+python_version = "3.12"
+files = ["src/rsviewer"]
+
+# OpenEXR ships no stubs and Imath no py.typed; their calls stay unchecked.
+[[tool.mypy.overrides]]
+module = ["OpenEXR", "Imath"]
+ignore_missing_imports = true
+
+# Lint and docstring config for the gate AGENTS.md's rule 2 runs on src/
+# (review #7, 2.1i). NumPy convention with D401 kept on (review answer 2).
+# ruff's D1xx rules check public names only; its D2xx/D4xx rules have no
+# public-only switch and also read private docstrings.
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+# Explicit, so the set does not move with ruff's own defaults: the classic
+# defaults (E4, E7, E9, F) plus the docstring rules.
+select = ["E4", "E7", "E9", "F", "D", "D401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"scripts/**" = ["D"]
+
+# Public names only; a prose-only docstring is checked, not skipped (at the
+# default it would report 0 on a tree with no NumPy sections at all).
+[tool.pydoclint]
+style = "numpy"
+skip-checking-short-docstrings = false
+skip-checking-private-functions = true
+ignore-private-args = true
+# Types go in both places, matched textually; Returns name their type in prose, because
+# route handlers must not gain return annotations (FastAPI infers response_model from them).
+arg-type-hints-in-docstring = true
+check-return-types = false
+exclude = "tests|scripts|\\.venv"

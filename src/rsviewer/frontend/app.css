@@ -1,0 +1,952 @@
+/* rsviewer — one stylesheet (ADR 0006: no build step).
+   Composed from docs/design_handoff_results_viewer/styles.css: the token
+   block and component classes are VERBATIM, except the Google Fonts @import
+   on line 2 (delta 1: no CDN — this is an offline local tool). */
+
+/* Archivo vendored (delta 1: no CDN — offline local tool). Falls back to
+   system-ui when the font files are absent. */
+@font-face { font-family: "Archivo"; font-weight: 400; font-display: swap;
+  src: url("assets/fonts/archivo-v25-latin-regular.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 600; font-display: swap;
+  src: url("assets/fonts/archivo-v25-latin-600.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 800; font-display: swap;
+  src: url("assets/fonts/archivo-v25-latin-800.woff2") format("woff2"); }
+
+
+:root {
+  --color-bg: #f3f2f2;
+  --color-surface: #eae9e9;
+  --color-text: #201e1d;
+  --color-accent: #ec3013;
+  --color-accent-2: #e15b47;
+  --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
+
+  /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
+     same step of any role matches the others in visual value. */
+  --color-neutral-100: #f8f4f4;
+  --color-neutral-200: #eae7e7;
+  --color-neutral-300: #d7d3d3;
+  --color-neutral-400: #bab6b6;
+  --color-neutral-500: #9b9797;
+  --color-neutral-600: #7d7979;
+  --color-neutral-700: #605d5d;
+  --color-neutral-800: #444141;
+  --color-neutral-900: #2d2b2b;
+
+  --color-accent-100: #fff2ef;
+  --color-accent-200: #ffe0d9;
+  --color-accent-300: #ffc4b8;
+  --color-accent-400: #ff9783;
+  --color-accent-500: #ff563c;
+  --color-accent-600: #dd2b0f;
+  --color-accent-700: #ae1800;
+  --color-accent-800: #7c1405;
+  --color-accent-900: #4d170e;
+
+  --color-accent-2-100: #fff2ef;
+  --color-accent-2-200: #ffe0da;
+  --color-accent-2-300: #ffc4b9;
+  --color-accent-2-400: #ff9784;
+  --color-accent-2-500: #ef6853;
+  --color-accent-2-600: #c94b39;
+  --color-accent-2-700: #9e3526;
+  --color-accent-2-800: #71261b;
+  --color-accent-2-900: #471d16;
+
+  --font-heading: "Archivo", system-ui, sans-serif;
+  --font-heading-weight: 800;
+  --font-body: "Archivo", system-ui, sans-serif;
+
+  --space-1: 4.0px;
+  --space-2: 8.0px;
+  --space-3: 12.0px;
+  --space-4: 16.0px;
+  --space-6: 24.0px;
+  --space-8: 32.0px;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+
+  /* Elevation — derived from the ground: soft ink-tinted shadows on a
+     light theme, a hairline edge + ambient darkness on a dark one. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2d2b2b 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2d2b2b 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+
+.grayscale{filter:grayscale(1) contrast(1.08)}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Components — built with the tokens above. Plain CSS
+   on plain HTML: no JavaScript, no build step. Each class is documented in
+   readme.md and demonstrated in foundations/ and components/.
+   ══════════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
+}
+h1 { font-size: 42px; }
+h2 { font-size: 32px; }
+h3 { font-size: 25px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h6 { font-size: 13px; }
+h6 { letter-spacing: 0.08em; text-transform: uppercase; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+figcaption {
+  font-size: 11px; margin-top: var(--space-1);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+/* — rules — */
+.hr {
+  height: 2px; border: 0; margin: var(--space-4) 0;
+  background: var(--color-divider);
+}
+
+/* — buttons — */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 14px; line-height: 1.2; color: var(--color-text); /* matches the .input's 14px —
+     the pair sits side by side in sign-up rows */
+  background: transparent; border: 1px solid transparent;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  border-radius: var(--radius-md);
+}
+.btn svg { display: block; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--color-accent); color: var(--color-bg); }
+.btn-primary:hover { background: var(--color-accent-600); }
+.btn-primary:active { background: var(--color-accent-700); }
+.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-icon { width: 36px; height: 36px; padding: 0; }
+.btn-block { width: 100%; margin-top: var(--space-2); justify-content: flex-start; text-align: left; }
+
+/* — forms — */
+.field > label {
+  display: block; font-size: 12px; margin-bottom: 5px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.input {
+  width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
+  font-size: 14px; color: var(--color-text); caret-color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+textarea.input { min-height: 90px; resize: vertical; }
+.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.radio input, .seg-opt input {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+.radio .dot {
+  width: 16px; height: 16px; flex: none; border-radius: 50%;
+  border: 1.5px solid var(--color-divider);
+}
+.radio:hover .dot { border-color: var(--color-accent); }
+.radio input:checked + .dot {
+  border-color: var(--color-accent); background: var(--color-accent);
+  box-shadow: inset 0 0 0 4px var(--color-bg);
+}
+.radio input:focus-visible + .dot { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.seg {
+  display: inline-flex; overflow: hidden;
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.seg-opt {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; font-size: 13px; cursor: pointer;
+}
+.seg-opt + .seg-opt { border-left: 1px solid var(--color-divider); }
+.seg-opt:has(input:checked) { background: var(--color-accent); color: var(--color-bg); }
+.seg-opt:not(:has(input:checked)):hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.seg-opt:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+/* ST3a: a key-mode switch is in flight — the radios are dead and still show
+   the mode the STATE is in, so the segment says "working", not "reverted". */
+.seg.pending { opacity: .6; cursor: progress; }
+.seg.pending .seg-opt { cursor: progress; }
+
+/* — cards — */
+.card {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface);
+}
+.card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+.card-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 17px; line-height: 1.2;
+}
+.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; }
+.card-meta {
+  display: flex; align-items: center; gap: 6px; font-size: 11px;
+  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+}
+.elev-sm { box-shadow: var(--shadow-sm); }
+.elev-md { box-shadow: var(--shadow-md); }
+.elev-lg { box-shadow: var(--shadow-lg); }
+
+/* — tags — */
+.tag {
+  display: inline-flex; align-items: center; font-size: 11px;
+  letter-spacing: 0.02em; padding: 3px 10px;
+  border-radius: calc(var(--radius-md) * 0.75);
+}
+.tag-accent { background: var(--color-accent-100); color: var(--color-accent-800); }
+.tag-accent-2 { background: var(--color-accent-2-100); color: var(--color-accent-2-800); }
+.tag-neutral { background: var(--color-neutral-100); color: var(--color-neutral-800); }
+.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
+
+/* — navigation — */
+.nav {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 2px solid var(--color-divider);
+}
+.nav-brand {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 18px; margin-right: auto;
+}
+.nav a { color: inherit; text-decoration: none; font-size: 14px; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
+
+/* — tables — */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th {
+  text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  padding: var(--space-2); border-bottom: 2px solid var(--color-divider);
+}
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-divider);
+}
+.table tbody tr:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
+
+/* — dialog — */
+.dialog-backdrop {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--color-neutral-900) 50%, transparent);
+}
+.dialog {
+  width: min(440px, 100%); display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-4); border-radius: var(--radius-lg);
+  background: var(--color-surface); box-shadow: var(--shadow-lg);
+}
+.dialog-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 20px;
+}
+.dialog-body { font-size: 14px; opacity: 0.85; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Dark theme — one token-override block (DH README "Dark theme").
+   ══════════════════════════════════════════════════════════════════════ */
+.theme-dark {
+  --color-bg: #171615;  --color-surface: #201e1d;  --color-text: #f3f2f2;
+  --color-divider: color-mix(in srgb, #f3f2f2 32%, transparent);
+  --color-neutral-100:#2d2b2b; --color-neutral-200:#383535; --color-neutral-300:#444141;
+  --color-neutral-400:#605d5d; --color-neutral-600:#a09c9c; --color-neutral-700:#c2bebe;
+  --color-neutral-800:#e4e1e1;
+  --color-accent-100:#3a1109; --color-accent-700:#ff9783; --color-accent-800:#ffc4b8;
+}
+.theme-dark .btn-primary { color: #171615; }
+.theme-dark .btn-primary:hover { background: var(--color-accent-400); }
+.theme-dark .seg-opt:has(input:checked) { color: #171615; }
+
+/* — viewer layout (DH §1A) — */
+html, body, #app { height: 100%; }
+#app { display: flex; flex-direction: column; }
+#appbar { display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-bottom: 2px solid var(--color-divider); }
+#appbar .brand { font: 800 18px var(--font-heading); }
+#appbar .brand em { color: var(--color-accent); font-style: normal; }
+#appbar .meta { font-size: 12px; color: var(--color-neutral-700);
+  font-variant-numeric: tabular-nums; }
+#appbar .actions { margin-left: auto; display: flex; gap: 8px; }
+/* M1/D17: the "Open in…" menu — one small popover anchored to its button */
+.menuwrap { position: relative; display: inline-flex; }
+.menuwrap .menu { position: absolute; top: calc(100% + 4px); right: 0;
+  z-index: 40; min-width: 190px; background: var(--color-surface);
+  border: 1px solid var(--color-divider); box-shadow: var(--shadow-md);
+  display: flex; flex-direction: column; }
+.menuwrap .menu[hidden] { display: none; }
+.menuwrap .menu button { text-align: left; padding: 8px 12px; font: inherit;
+  font-size: 14px; background: none; border: 0; color: inherit;
+  cursor: pointer; }
+.menuwrap .menu button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent); }
+.menuwrap .menu button:disabled { opacity: .45; cursor: not-allowed; }
+/* #1 (feedback wave): at narrow widths the center column's toolbar/transport
+   rows used to OVERFLOW their column and paint over the rail — the owner's
+   "icons float over the Session/Inspector/Log windows". Rows wrap so their
+   content keeps real in-column geometry, and the column clips paint as the
+   last resort for anything unwrappable. */
+#appbar { flex-wrap: wrap; }
+#appbar .actions { flex-wrap: wrap; min-width: 0; justify-content: flex-end; }
+#center { min-width: 0; overflow-x: clip; }
+#grid-toolbar, #grid-strip, .t-row1 { flex-wrap: wrap; }
+/* D15: ONE rail. The 264 px left column is gone and the grid takes the width;
+   --rail-w is the single knob (Task 12 drags it and persists it). */
+#layout { flex: 1; min-height: 0; display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rail-w, 320px); }
+#rail { border-left: 2px solid var(--color-divider); position: relative;
+  display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+#rail-tabs { display: flex; border-bottom: 2px solid var(--color-divider);
+  flex: 0 0 auto; }
+.railtab { flex: 1; min-width: 0; display: flex; align-items: center;
+  justify-content: center; gap: 6px; padding: 8px 4px; cursor: pointer;
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; color: var(--color-neutral-700);
+  font: 800 11px var(--font-heading); text-transform: uppercase;
+  letter-spacing: .06em; }
+.railtab:hover { background: color-mix(in srgb, var(--color-text) 5%, transparent); }
+.railtab.on { color: var(--color-text); border-bottom-color: var(--color-accent); }
+.railtab .tabicon { font-size: 13px; line-height: 1; }
+.railtab .tablabel { overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+.railtab .tabbadge { background: var(--color-accent); color: #fff;
+  border-radius: 8px; padding: 0 5px; font-size: 10px; line-height: 15px;
+  min-width: 15px; }
+/* S3: drag handle on the rail's own edge (min 220 / max 480 px in rail.js) */
+#rail-resize { position: absolute; left: -4px; top: 0; bottom: 0; width: 8px;
+  cursor: col-resize; z-index: 5; touch-action: none; }
+#rail-resize:hover, #rail-resize:active {
+  background: color-mix(in srgb, var(--color-accent) 45%, transparent); }
+.railcollapse { flex: 0 0 auto; width: 22px; cursor: pointer;
+  background: none; border: 0; color: var(--color-neutral-600);
+  font-size: 14px; line-height: 1; }
+.railcollapse:hover { color: var(--color-text); }
+#rail.collapsed #rail-resize { cursor: default; }
+#rail.collapsed #rail-tabs { flex-direction: column; border-bottom: 0;
+  border-right: 0; }
+#rail.collapsed .railtab { padding: 10px 2px; border-bottom: 0;
+  border-left: 2px solid transparent; margin: 0; }
+#rail.collapsed .railtab.on { border-left-color: var(--color-accent); }
+#rail.collapsed .tablabel, #rail.collapsed #rail-bodies { display: none; }
+#rail-bodies { flex: 1; min-height: 0; display: flex; }
+.railbody { display: none; min-height: 0; min-width: 0; }
+.railbody.on { display: flex; flex-direction: column; flex: 1; }
+#inspector-rail.on, #log-rail.on { overflow-y: auto; }
+/* D15: the Log tab — session warnings, external-tool notes, export errors */
+#log-rail .rail-head { display: flex; align-items: center; gap: 6px; }
+#log-rail .rail-head .btn-ghost { font-size: 11px; }
+.logrows { font-size: 12px; }
+.logrow { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--color-divider);
+  word-break: break-word; }
+/* X3: per-entry copy — quiet until the row is hovered */
+.logrow .logcopy { visibility: hidden; border: 0; background: none;
+  cursor: pointer; color: var(--color-neutral-600); padding: 0 2px;
+  font-size: 12px; line-height: 1; }
+.logrow:hover .logcopy { visibility: visible; }
+.logrow .logcopy:hover { color: var(--color-text); }
+#log-rail .rail-head .headacts { margin-left: auto; display: inline-flex;
+  gap: 6px; }
+.logrow .logkind { font-size: 10px; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--color-neutral-600); }
+.logrow.log-warning { background: var(--color-accent-100);
+  color: var(--color-accent-800); }
+.logrow.log-error { background: var(--color-accent-100);
+  color: var(--color-accent-800); font-weight: 600; }
+.logempty { padding: 10px; }
+#center { display: flex; flex-direction: column; min-height: 0; }
+/* split panes: #grid is a ROW OF PANES now. With one pane the header is hidden
+   and .panegrid carries exactly the layout #grid used to have, so the single-
+   pane look is unchanged. The empty/loading cards still render in #grid
+   itself, which is why .empty overrides the flex here. */
+#grid { flex: 1; min-height: 0; display: flex; flex-direction: row;
+  overflow: hidden;
+  /* review: shift-click range-select flashed a text selection */
+  user-select: none; }
+.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  overflow: hidden; }
+.pane .panegrid { flex: 1; min-height: 0; overflow-y: auto; padding: 12px;
+  display: grid; gap: 12px; align-content: start; }
+.pane.collapsed .panegrid { display: none; }
+.pane.collapsed { flex: 0 0 auto !important; }
+#grid .panehead { display: none; }
+#grid.multi .panehead { display: flex; align-items: center; gap: 6px;
+  padding: 3px 8px; font-size: 11px; color: var(--color-neutral-700);
+  border-bottom: 1px solid var(--color-divider); }
+.panehead button { min-width: 20px; height: 20px; cursor: pointer;
+  font: inherit; color: inherit; background: transparent; border: 0; }
+.panehead button:hover { color: var(--color-accent); }
+.panehead .panecount { margin-right: auto; font-variant-numeric: tabular-nums; }
+.panesplit { flex: 0 0 5px; cursor: col-resize;
+  background: var(--color-divider); }
+.panesplit:hover { background: var(--color-accent); }
+/* a pane is a drop target for a tile drag — the tile-drag gesture, with split panes'
+   meaning: where you drop says which pane, where in it says the order */
+#grid.multi .pane.dropinto { outline: 2px dashed var(--color-accent);
+  outline-offset: -2px; }
+/* D19: the empty session's own state — the grid is legally blank now, so it
+   says what to do rather than showing nothing and meaning nothing. */
+#grid.empty { display: flex; align-items: center; justify-content: center;
+  overflow-y: auto; padding: 12px; }
+.gridempty { text-align: center; max-width: 380px; }
+.gridempty h4 { margin: 0 0 4px; }
+.gridempty .hint { color: var(--color-neutral-600); font-size: 13px; }
+/* delta 8: NO max-height — the mockup's 600px cap is a canvas artifact */
+.rail-head { font: 800 11px var(--font-heading); text-transform: uppercase;
+  letter-spacing: .08em; padding: 8px 10px;
+  border-bottom: 1px solid var(--color-divider); }
+
+/* — session rail (DH §1A "Left rail" / §1E) — */
+#session-rail .bulk { display: flex; align-items: center; gap: 6px;
+  padding: 6px 10px; font-size: 11px; color: var(--color-neutral-700);
+  border-bottom: 1px solid var(--color-divider); }
+#session-rail .bulk .btn-ghost { margin-left: auto; font-size: 11px; }
+#session-rail .bulk .btn-ghost + .btn-ghost { margin-left: 0; }
+#session-rail .rows { flex: 1; min-height: 0; overflow-y: auto; }
+.srow { display: grid; align-items: center; gap: 6px;
+  grid-template-columns: 22px minmax(0, 1fr) auto 12px 46px;
+  padding: 3px 8px 3px 4px; font-size: 13px; }
+.srow.hidden { opacity: .55; }
+.srow.sel { background: color-mix(in srgb, var(--color-accent) 8%, transparent); }
+.srow:hover { background: color-mix(in srgb, var(--color-text) 5%, transparent); }
+.srow.parent { border-top: 1px solid var(--color-divider);
+  margin-top: 4px; font-weight: 600;
+  grid-template-columns: 14px 22px minmax(0, 1fr) auto 12px 46px; }
+/* S2 (v1.2): the child indent was `padding-left` on the row, which shoved the
+   WHOLE grid — count and actions no longer lined up with the parent's, and
+   the child eye sat 4 px right of the parent eye instead of under it. Indent
+   by borrowing the parent's chevron COLUMN: an empty generated first cell. */
+.srow.child { grid-template-columns: 14px 22px minmax(0, 1fr) auto 12px 46px; }
+.srow.child::before { content: ""; }
+/* Y5 (wave 3, Option A): far-right status dot — always visible; the eye
+   keeps its single job. States: staged gray · indexing amber pulse ·
+   loaded green (fades to neutral) · error/cancelled red. */
+.sdot { width: 9px; height: 9px; border-radius: 50%; justify-self: center;
+  background: var(--color-neutral-400); }
+.sdot.working { background: #e8a13c; animation: sdot-pulse 1.2s ease-in-out
+  infinite; }
+.sdot.loaded { background: #3d9a50;
+  animation: sdot-settle 1ms linear 3s forwards; }
+.sdot.error { background: var(--color-accent); animation: none; }
+@keyframes sdot-pulse { 50% { opacity: .35; } }
+@keyframes sdot-settle { to { background: var(--color-neutral-400); } }
+.srow .count.tick { color: #b07a1e; }
+.srow .acts .cancelx { display: inline-flex; align-items: center;
+  justify-content: center; width: 22px; height: 22px; padding: 0;
+  background: none; border: 0; color: var(--color-neutral-600);
+  cursor: pointer; font-size: 12px; }
+.srow .acts .cancelx:hover { color: var(--color-accent); }
+.srow .chev { width: 14px; height: 22px; padding: 0; border: 0; cursor: pointer;
+  background: none; color: var(--color-neutral-600); font-size: 10px;
+  line-height: 1; }
+.srow .eye, .srow .acts button { display: inline-flex; align-items: center;
+  justify-content: center; width: 22px; height: 22px; padding: 0;
+  background: none; border: 0; color: inherit; cursor: pointer; }
+.srow .name { min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+.srow .name small { color: var(--color-neutral-600); font-size: 11px; }
+.srow .name.errored { color: var(--color-accent); }
+.srow .parentname { text-transform: none; }
+.srow .count { font-size: 11px; color: var(--color-neutral-600);
+  font-variant-numeric: tabular-nums; }
+.srow .acts { display: flex; gap: 2px; visibility: hidden; }
+.srow:hover .acts { visibility: visible; }
+.srow .icon { width: 15px; height: 15px; }
+/* #5/#8 (feedback wave): the add/clear actions live ON the header row */
+#session-rail .rail-head { display: flex; align-items: center; }
+#session-rail .rail-head .headacts { margin-left: auto; display: inline-flex;
+  gap: 2px; }
+#session-rail .rail-head .headacts .btn { padding: 0 6px; font-size: 14px;
+  line-height: 1; }
+
+/* — grid toolbar / strip (DH §1A) — */
+#grid-toolbar, #grid-strip { display: flex; align-items: center; gap: 10px;
+  padding: 6px 12px; font-size: 11px; color: var(--color-neutral-700);
+  border-bottom: 1px solid var(--color-divider); }
+#grid-strip { border-bottom: 0; border-top: 1px solid var(--color-divider); }
+/* Z1 (wave 4): the hover readout's always-visible slot. Flex-grown first
+   item: appearing/vanishing never shifts the counts to its right; a long
+   line ellipsizes instead of wrapping the strip. */
+#grid-strip #s-readout { flex: 1; min-width: 0; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums; }
+#grid-strip .fexit { margin-left: auto; white-space: nowrap; }
+/* the counts sit after the chips and take what is left; the readout is the
+   only thing that ellipsizes, which is the right thing to lose first */
+#grid-strip #s-count { margin-left: auto; white-space: nowrap; }
+#grid-toolbar .rail-head { padding: 0; border: 0; }
+#grid-toolbar .meta { font-variant-numeric: tabular-nums; }
+/* D13: same STRING as the play bar, quieter type — it is a repeat, not a
+   second source of truth. `small` is the "/ last" half, as in the play bar. */
+#grid-toolbar .counter { font-weight: 600; }
+#grid-toolbar .counter small { color: var(--color-neutral-600); }
+#grid-toolbar .zoom, #grid-toolbar .fit { display: inline-flex; gap: 2px;
+  align-items: center; }
+#grid-toolbar .fit { margin-left: auto; }
+#grid-toolbar button { min-width: 24px; height: 24px; cursor: pointer;
+  font: inherit; color: inherit; background: transparent;
+  border: 1px solid var(--color-divider); }
+#grid-toolbar button.on { border-color: var(--color-accent);
+  color: var(--color-accent); }
+#grid-toolbar button:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+#grid-strip .approx-chip { display: inline-block; font-style: normal;
+  font-weight: 800; color: var(--color-accent-700); }
+
+/* — tile anatomy (DH §1A "Tile anatomy" / §1C states) — */
+/* D4 clean view: headers fully hidden (name AND badge); the gap is a setting */
+#grid.clean .tile-head { display: none; }
+#grid.clean .panegrid { padding: 4px; }
+.tile { border: 1px solid var(--color-divider); background: var(--color-surface);
+  display: flex; flex-direction: column; cursor: pointer; }
+.tile.selected { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+/* tile drag: drag to rearrange. The insertion edge is drawn on the tile the
+   pointer is over, on the side the tile would land — an inset shadow, so it
+   never changes layout mid-drag and cannot shove the grid around. */
+.tile.dragging { opacity: .45; }
+.tile.drop-before { box-shadow: inset 3px 0 0 0 var(--color-accent); }
+.tile.drop-after { box-shadow: inset -3px 0 0 0 var(--color-accent); }
+/* region zoom: shift-drag a region on a tile to zoom to it. The band is a child
+   of the well, so it is clipped by the same overflow that clips the image. */
+.rubber { position: absolute; z-index: 3; pointer-events: none;
+  border: 1px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.tile.zoomed .well { outline: 1px dashed var(--color-accent);
+  outline-offset: -1px; }
+/* the per-tile way back, visible only while that tile is zoomed */
+.well .unzoom { position: absolute; top: 2px; left: 2px; z-index: 4;
+  width: 18px; height: 18px; padding: 0; cursor: pointer; font-size: 11px;
+  line-height: 1; color: var(--color-bg); background: var(--color-accent);
+  border: 0; opacity: .75; }
+.well .unzoom:hover { opacity: 1; }
+#grid-toolbar button:disabled { opacity: .4; cursor: default; }
+.tile-head { display: flex; align-items: center; gap: 6px; padding: 4px 8px;
+  font-size: 11px; border-bottom: 1px solid var(--color-divider); }
+/* D8: no .tile-head.approx tint — approx is an explicit badge now, and the
+   accent belongs to selection alone. */
+.approx-badge { color: var(--color-accent-700); font-weight: 800;
+  margin-left: 4px; }
+.tile-head .tname { font-weight: 600; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.tile-head .kbadge { margin-left: auto; color: var(--color-neutral-600); }
+/* R8: a live "treat as" is not a neutral fact about the stream — it is a
+   choice someone made, and it must read as one at grid density. Same accent
+   the approx badge uses; one visual language for "this is not the default". */
+.tile-head .kbadge.overridden { color: var(--color-accent-700);
+  font-weight: 700; }
+.well { position: relative; aspect-ratio: 4/3; overflow: hidden;
+  background: repeating-conic-gradient(#262424 0 25%, #343131 0 50%) 0 0/14px 14px; }
+/* D14: ONE solid mode — "magenta" and "custom" were the same fill under two
+   names. The colour rides on a custom property set at the call sites that
+   toggle .nan-solid (tile root / fwell). */
+.nan-solid .well { background: var(--nan-color, #ff00ff); }
+.well img { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; image-rendering: pixelated; }
+/* ST1: the hatch appeared the instant the `decoding` class was set, so a warm
+   scrub — where a decode lands in a few ms — strobed the whole grid. The CLASS
+   still goes on immediately (D10's pacing counts it; unchanged); only the
+   VISUAL waits ~150 ms. A zero-length animation with a 150 ms delay and
+   `forwards` does that with no JS timer per tile, and the pseudo-element is
+   created fresh each time the class matches, so the delay restarts per decode.
+   The hatch is a ::before UNDER the img (z-index 0): the loaded image covers
+   it, and the DECODING… text stays readable above it. */
+.decoding .well::before { content: ""; position: absolute; inset: 0;
+  z-index: 0; opacity: 0;
+  background: repeating-linear-gradient(45deg, #d7d3d3 0 8px, #cfcbcb 8px 16px);
+  animation: hatch-in 1ms linear 150ms forwards; }
+@keyframes hatch-in { to { opacity: 1; } }
+/* Round-5 follow-up: the DECODING… text repainted OVER the held frame every
+   time a decode crossed the 150 ms grace — flicker on good pixels. The
+   signal moved to a header dot (same language as the session-rail dots):
+   amber pulse = decode in flight, invisible = current, red = last decode
+   failed. Silence is the success state — a green confirm at playback rate
+   would itself flicker. Same 150 ms grace, carried by visibility so the
+   pulse's opacity never fights it. */
+.tile-head .ddot { flex: none; width: 9px; height: 9px; border-radius: 50%;
+  background: transparent; }
+.decoding .ddot { background: #e8a13c; visibility: hidden;
+  animation: ddot-show 1ms linear 150ms forwards,
+             sdot-pulse 1.2s ease-in-out 150ms infinite; }
+.decode-error .ddot { background: var(--color-accent); visibility: visible;
+  animation: none; }
+@keyframes ddot-show { to { visibility: visible; } }
+/* P14: the budget meter. Same grammar as the decode dot — silence is the
+   success state, so it is HIDDEN while memory is healthy; amber once a share
+   starts evicting (a rebuild you can feel), red when something could not be
+   cached at all (every request rebuilds it). No animation: this changes on
+   the scale of loads, not frames. */
+#appbar .mdot { flex: none; width: 9px; height: 9px; border-radius: 50%;
+  background: #e8a13c; margin-left: 2px; }
+#appbar .mdot.mem-refused { background: var(--color-accent); }
+.note { position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; padding: 8px;
+  text-align: center; font-size: 11px; line-height: 1.3;
+  letter-spacing: .04em; }
+/* gap is NEUTRAL — never red (DH §1C: gaps are normal) */
+/* D12: the ONE deliberate exception to the DH's nothing-over-pixels rule —
+   a 10px corner mark saying "this is the nearest frame, not the asked one". */
+.well .snap-mark { position: absolute; top: 1px; right: 3px; z-index: 2;
+  font-size: 10px; line-height: 1; color: var(--color-neutral-600); }
+.gap .well { background: var(--color-neutral-200); }
+.gap .note { color: var(--color-neutral-700); }
+.gap .note small { color: var(--color-neutral-600); }
+.degraded .well { background: var(--color-accent-100);
+  border-top: 3px solid var(--color-accent); }
+.degraded .note { color: var(--color-accent-800); }
+
+/* — transport bar (DH §1A "Transport bar" / §1D) — */
+#transport { border-top: 2px solid var(--color-divider); padding: 8px 12px;
+  display: flex; flex-direction: column; gap: 6px; }
+.t-row1 { display: flex; align-items: center; gap: 6px; }
+.t-row1 button { min-width: 32px; height: 32px; cursor: pointer;
+  font: inherit; color: inherit; background: transparent;
+  border: 1px solid var(--color-divider); }
+.t-row1 button:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.t-row1 .btn-primary { background: var(--color-accent); color: var(--color-bg);
+  border-color: var(--color-accent); }
+.t-row1 button.on { border-color: var(--color-accent);
+  color: var(--color-accent); }
+.t-row1 .counter { margin-left: 10px; font: 800 22px var(--font-heading);
+  font-variant-numeric: tabular-nums; }
+.t-row1 .counter small { font: 400 12px var(--font-body);
+  color: var(--color-neutral-600); }
+.t-row1 .fpsbox { margin-left: auto; display: inline-flex; align-items: center;
+  gap: 6px; font-size: 12px; }
+.t-row1 .fpsbox .input { width: 62px; text-align: right;
+  font-variant-numeric: tabular-nums; }
+.t-row1 .fpsbox small { color: var(--color-accent); }
+#coverage { width: 100%; height: 26px; display: block;
+  background: var(--color-surface); border: 1px solid var(--color-divider);
+  cursor: ew-resize; }
+.bandwrap { position: relative; }
+.bandnames, .framechip { position: absolute; pointer-events: none; }
+.bandnames { inset: 1px 0 0 0; }
+.bandnames span { position: absolute; left: 4px; font-size: 10px;
+  line-height: 10px; color: var(--color-neutral-700);
+  text-shadow: 0 0 3px var(--color-surface), 0 0 3px var(--color-surface); }
+.framechip { top: -6px; transform: translateX(-50%); font-size: 10px;
+  font-variant-numeric: tabular-nums; padding: 0 3px; z-index: 1;
+  background: var(--color-accent); color: var(--color-bg); }
+.bandtoggle { position: absolute; top: 1px; right: 1px; width: 16px;
+  height: 16px; padding: 0; line-height: 1; font-size: 10px; cursor: pointer;
+  background: var(--color-surface); color: var(--color-neutral-700);
+  border: 1px solid var(--color-divider); }
+.bandlegend { display: flex; gap: 12px; padding: 3px 0 0; font-size: 10px;
+  color: var(--color-neutral-700); }
+.bandlegend .lg { display: inline-flex; align-items: center; gap: 4px; }
+.bandlegend i { display: inline-block; width: 10px; height: 8px; }
+.bandlegend .lg-present { background: var(--color-neutral-800); }
+.bandlegend .lg-gap { background: var(--color-neutral-300); }
+.bandlegend .lg-hidden { background: var(--color-neutral-400); }
+.bandlegend .lg-play { width: 2px; height: 10px; background: var(--color-accent); }
+/* the condensed transport (A + C): .t-row3 and its hint line are gone — the hints were the
+   `?` sheet's job, and the two segmented controls moved into the status line
+   below, where they are compact enough to share a row with the readout. */
+#grid-strip .seg { border-radius: 0; flex: none; }
+#grid-strip .seg-opt { padding: 1px 7px; font-size: 11px; }
+#grid-strip #snap-seg, #grid-strip #keymode-seg { margin-left: 4px; }
+
+/* — inspector rail (DH §1A "Right rail" / §1B) — */
+#inspector-rail .rail-head { display: flex; align-items: center; gap: 6px;
+  flex-wrap: wrap; }
+#inspector-rail section { padding: 10px;
+  border-bottom: 1px solid var(--color-divider); }
+#inspector-rail h6 { margin: 0 0 6px; }
+#inspector-rail .hint { font-size: 12px; color: var(--color-neutral-600);
+  margin: 0; padding: 0 10px; }
+#inspector-rail code { font-size: 11px; word-break: break-all; }
+.pinrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pinrow .input { font-variant-numeric: tabular-nums; }
+.statline, .clipnote { font-size: 11px; color: var(--color-neutral-600);
+  margin-top: 6px; font-variant-numeric: tabular-nums; }
+.clipnote { color: var(--color-accent-800); min-height: 17px; }
+.presets { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.presets .btn { font-size: 12px; padding: 4px 8px; }
+.readout div { font-size: 12px; font-variant-numeric: tabular-nums; }
+.readout b { font-family: var(--font-heading); }
+.fold { cursor: pointer; user-select: none; }
+.mdrow { display: flex; justify-content: space-between; gap: 8px;
+  font-size: 11px; padding: 2px 0; border-bottom: 1px solid var(--color-divider);
+  font-variant-numeric: tabular-nums; }
+.mdrow span { color: var(--color-neutral-600); }
+
+/* Colormap swatches — hand-approximated CSS ramps. These are PICKERS, not
+   science: the authoritative LUT is matplotlib's, applied server-side. */
+.swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.sw { position: relative; height: 30px; padding: 0; cursor: pointer;
+  border: 1px solid var(--color-divider); overflow: hidden; }
+.sw.on { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.sw .swname { position: absolute; left: 4px; bottom: 2px; font-size: 10px;
+  color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.9); letter-spacing: .02em; }
+.sw-inferno { background: linear-gradient(90deg,#000004,#420a68,#932667,#dd513a,#fca50a,#fcffa4); }
+.sw-viridis { background: linear-gradient(90deg,#440154,#414487,#2a788e,#22a884,#7ad151,#fde725); }
+.sw-turbo   { background: linear-gradient(90deg,#30123b,#4669db,#26bce1,#6ee858,#d5e025,#fb8022,#7a0403); }
+.sw-gray    { background: linear-gradient(90deg,#000000,#808080,#ffffff); }
+.sw-magma   { background: linear-gradient(90deg,#000004,#3b0f70,#8c2981,#de4968,#fe9f6d,#fcfdbf); }
+.sw-plasma  { background: linear-gradient(90deg,#0d0887,#6a00a8,#b12a90,#e16462,#fca636,#f0f921); }
+.sw-cividis { background: linear-gradient(90deg,#00224e,#123570,#3b496c,#575d6d,#88836e,#c6bb5f,#fee838); }
+.sw-tab20   { background: linear-gradient(90deg,#1f77b4 0 12.5%,#ff7f0e 0 25%,#2ca02c 0 37.5%,#d62728 0 50%,#9467bd 0 62.5%,#8c564b 0 75%,#e377c2 0 87.5%,#7f7f7f 0 100%); }
+
+/* — focus mode (DH §1B). ONE image; compare mode deferred.
+     D20: the filmstrip sits at the bottom or the right, is scrollable either
+     way, and a divider between the two panes resizes it (--strip). — */
+/* the cut-in-half view bug: .focus is a FLEX ITEM of #grid, which has been a row of panes
+   since split panes — it used to be a CSS grid, where an item stretched to the
+   full width on its own. As a flex item with no grow it sized to its
+   content, and the only in-flow content with a width is the filmstrip: the
+   single view shrank to the thumbnails' width (296 px in a 1264 px grid, three
+   streams) with blank space beside it. Grow it, and let it shrink below that
+   content. Height comes from the row's stretch. */
+.focus { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; }
+.focus.strip-bottom { flex-direction: column; }
+.focus.strip-right { flex-direction: row; }
+.fmain { flex: 1; min-width: 0; min-height: 0; display: flex;
+  flex-direction: column; gap: 8px; }
+.fdiv { flex: none; background: var(--color-divider); }
+.strip-bottom > .fdiv { height: 5px; margin: 4px 0; cursor: row-resize; }
+.strip-right > .fdiv { width: 5px; margin: 0 4px; cursor: col-resize; }
+.fdiv:hover { background: var(--color-accent); }
+.fwell { position: relative; overflow: hidden; flex: 1; min-height: 120px;
+  cursor: crosshair;
+  background: repeating-conic-gradient(#262424 0 25%, #343131 0 50%) 0 0/14px 14px; }
+.fwell.nan-solid { background: var(--nan-color, #ff00ff); }
+/* D20: NATURAL size, centred, then scaled by the transform — max-width:100%
+   could only ever shrink, so a small stream sat postage-stamp-sized in a
+   large well and no "fit" was possible. The fit lives in the transform now.
+   the cut-in-half view bug: centred by left/top 50% and the `translate` PROPERTY, never by
+   `inset: 0; margin: auto`. Auto margins cannot go negative on the inline
+   axis, so an image WIDER than the well was pinned to its left edge and the
+   fit then scaled it about its own centre, not the well's: a 3840 px image
+   in a 1264 px well landed wholly off to the right. `translate` composes
+   BEFORE the inline `transform` that focus.js writes, so the two never
+   overwrite each other. */
+.fwell img { position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: auto; height: auto; max-width: none; max-height: none;
+  image-rendering: pixelated; transform-origin: center; }
+.cross-h, .cross-v { position: absolute; background: var(--color-accent);
+  pointer-events: none; }
+.cross-h { left: 0; right: 0; height: 1px; }
+.cross-v { top: 0; bottom: 0; width: 1px; }
+.chip { position: absolute; pointer-events: none; z-index: 2;
+  padding: 4px 7px; font-size: 11px; line-height: 1.35;
+  font-variant-numeric: tabular-nums; background: var(--color-surface);
+  border: 1px solid var(--color-accent); color: var(--color-text); }
+.chip b { font-family: var(--font-heading); }
+.chip small { display: block; color: var(--color-neutral-600); }
+.fcaption { font-size: 10px; color: var(--color-accent-700);
+  font-variant-numeric: tabular-nums; min-height: 12px; }
+.filmstrip { display: flex; gap: 4px; flex: none; }
+.strip-bottom .filmstrip { flex-direction: row; overflow-x: auto;
+  overflow-y: hidden; height: var(--strip, 72px); }
+.strip-right .filmstrip { flex-direction: column; overflow-y: auto;
+  overflow-x: hidden; width: var(--strip, 72px); }
+.filmstrip .thumb { flex: none; padding: 0;
+  cursor: pointer; background: var(--color-neutral-200);
+  border: 1px solid var(--color-divider); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--color-neutral-600); }
+/* 17a: BOTH orientations derive the free dimension from an aspect ratio. A
+   fixed 64px width against a divider-grown height letterboxed every thumb
+   (object-fit: contain, gray bars above and below); the width follows the
+   strip height now, exactly as the right strip's width drives its height. */
+.strip-bottom .filmstrip .thumb { height: 100%; width: auto; aspect-ratio: 4/3; }
+.strip-right .filmstrip .thumb { width: 100%; height: auto; aspect-ratio: 4/3; }
+.filmstrip .thumb.on { border: 2px solid var(--color-accent); }
+.filmstrip .thumb img { width: 100%; height: 100%; object-fit: contain;
+  image-rendering: pixelated; }
+
+/* — icons: masked spans so they inherit currentColor (review finding 13) — */
+.icon { display: inline-block; width: 15px; height: 15px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  -webkit-mask: var(--icon) center / contain no-repeat; }
+
+/* — sheets: keymap + settings (DH §1D/§1G). COLD surfaces: full rebuild
+     is the sanctioned pattern here (Task 12b convention). — */
+#overlay-root:empty { display: none; }
+#overlay-root { position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center; padding: 24px;
+  background: color-mix(in srgb, var(--color-neutral-900) 50%, transparent); }
+.sheet { position: relative;
+  width: min(680px, 100%); max-height: 84vh; overflow-y: auto;
+  padding: 16px; background: var(--color-surface);
+  border: 2px solid var(--color-divider); }
+.sheet-x { position: absolute; top: 8px; right: 8px; }
+.sheet > h6 { font-size: 13px; margin-bottom: 10px; }
+.sheet section { padding: 10px 0;
+  border-top: 1px solid var(--color-divider); }
+.sheet .hint { font-size: 11px; color: var(--color-neutral-600); margin: 6px 0 0; }
+.keycols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px; }
+.keyrow { display: flex; align-items: center; gap: 8px; font-size: 12px;
+  padding: 3px 0; border-bottom: 1px solid var(--color-divider); }
+.keyrow kbd { flex: none; min-width: 44px; text-align: center;
+  padding: 2px 6px; font-family: var(--font-body); font-size: 11px;
+  border: 1px solid var(--color-divider); background: var(--color-bg); }
+/* rebindable keys: every rebindable chord is a button. The kbd inside keeps the
+   old look, so the sheet reads the same until you hover one. */
+.keyrow .kbdbtn { flex: none; padding: 0; border: 0; background: none;
+  cursor: pointer; font: inherit; color: inherit; }
+.keyrow .kbdbtn:hover kbd { border-color: var(--color-accent);
+  color: var(--color-accent); }
+.keyrow kbd.capturing { border-color: var(--color-accent);
+  color: var(--color-accent); min-width: 92px; }
+/* the two rows that are NOT rebindable say so by being flat, not by hiding */
+.keyrow kbd.kbd-fixed { opacity: .72; }
+.keynote { font-size: 12px; color: var(--color-accent); min-height: 16px;
+  padding: 4px 0; }
+/* the levels op list: the levels histogram. Full width of the rail, short — it is a
+   shape to judge a window against, not a chart to read values off. */
+.histo { display: block; width: 100%; height: 52px; margin: 6px 0 4px;
+  background: var(--color-bg); border: 1px solid var(--color-divider); }
+
+/* pinned probes: probe markers and the readings table. The marks are
+   pointer-transparent so they never steal a hover, a click or a drag. */
+.probemarks { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.pmark { position: absolute; width: 11px; height: 11px; margin: -6px 0 0 -6px;
+  border: 1px solid var(--color-accent); border-radius: 50%;
+  background: color-mix(in srgb, var(--color-accent) 25%, transparent); }
+.pmark b { position: absolute; left: 12px; top: -4px; font-size: 9px;
+  font-style: normal; color: var(--color-accent); }
+.proberow { display: flex; align-items: center; gap: 6px; font-size: 11px;
+  padding-top: 6px; }
+.proberow .mono { font-variant-numeric: tabular-nums;
+  color: var(--color-neutral-700); }
+.probetable { overflow-x: auto; margin: 2px 0 6px; }
+/* the wide sheet: the rail is 320 px and the table is one column per stream */
+.sheet-wide { width: min(94vw, 1400px); max-width: none; }
+.probetable.wide table { width: 100%; }
+.probetable.wide th, .probetable.wide td { padding: 2px 8px; }
+.probetable table { border-collapse: collapse; font-size: 11px;
+  font-variant-numeric: tabular-nums; }
+.probetable th, .probetable td { padding: 1px 5px; text-align: right;
+  border-bottom: 1px solid var(--color-divider); white-space: nowrap; }
+.probetable th { color: var(--color-neutral-700); font-weight: 600; }
+.probetable tr.at-cursor td, .probetable tr.at-cursor th {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+.probeerr { font-size: 11px; color: var(--color-accent); }
+
+/* jump to pixel: the keyboard route to what hover does. */
+.gotorow { display: flex; align-items: flex-end; gap: 6px; margin-top: 8px; }
+.gotorow .field { flex: 1; min-width: 0; }
+.gotorow .input { width: 100%; }
+.gotoerr { font-size: 11px; color: var(--color-accent); min-height: 14px;
+  padding-top: 2px; }
+.setrow { display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 5px 0; font-size: 13px; }
+
+/* — export dialog (owner flow; DH §1E superseded by delta 7) — */
+.erange { display: flex; align-items: flex-end; gap: 8px; padding: 5px 0; }
+.erange .field { flex: 1; }
+.erange .input { font-variant-numeric: tabular-nums; }
+.setrow .seg { flex-wrap: wrap; }
+.setrow .field { display: inline-flex; align-items: center; gap: 6px; }
+.setrow .field .input { width: 64px; text-align: right; }
+.eactions { display: flex; justify-content: flex-end; padding-top: 8px;
+  align-items: center; gap: 8px; }
+/* Z4: the picker's optional frames range */
+.eactions .rangefield { display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--color-neutral-600); }
+.eactions .rangefield .input { width: 64px;
+  font-variant-numeric: tabular-nums; }
+.eprogress { padding-top: 10px; font-size: 12px;
+  border-top: 1px solid var(--color-divider);
+  font-variant-numeric: tabular-nums; }
+.ebar { height: 8px; background: var(--color-neutral-200);
+  border: 1px solid var(--color-divider); margin-bottom: 6px; }
+.ebar i { display: block; height: 100%; background: var(--color-accent); }
+.eprogress .err { color: var(--color-accent); margin-top: 4px; }
+
+/* — keymap sheet legend (D8: tile states, values mirror the rules above) — */
+.legendgrid { display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 6px 16px; }
+.legrow { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.legrow i { flex: none; width: 26px; height: 18px; display: inline-block;
+  border: 1px solid var(--color-divider); background: var(--color-surface); }
+.legrow .lg-decoding { background:
+  repeating-linear-gradient(45deg, #d7d3d3 0 8px, #cfcbcb 8px 16px); }
+.legrow .lg-gap { background: var(--color-neutral-200); }
+.legrow .lg-degraded { background: var(--color-accent-100); }
+.legrow .lg-selected { outline: 2px solid var(--color-accent);
+  outline-offset: -2px; }
+.legrow .lg-checker { background:
+  repeating-conic-gradient(#bdb9b9 0% 25%, #e7e3e3 0% 50%) 0 0 / 10px 10px; }
+.legrow .lg-solid { background: var(--nan-color, #ff00ff); }
+.legrow .lg-approx { border: 0; color: var(--color-accent-700);
+  font-weight: 800; font-style: normal; text-align: center; width: 26px; }
+/* R8: same treatment as the approx badge — one visual language for
+   "this tile is not showing you the default". */
+.legrow .lg-overridden { border: 0; color: var(--color-accent-700);
+  font-weight: 700; font-style: normal; text-align: center; width: 26px; }
+
+/* — D14 no-hit colour: swatch button + in-page popover (a native
+     <input type=color> opens an OS dialog script cannot close) — */
+.nanrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nan-swatch { width: 26px; height: 22px; flex: none; padding: 0;
+  cursor: pointer; background: var(--sw, #ff00ff);
+  border: 1px solid var(--color-divider); }
+.nan-swatch:hover { border-color: var(--color-accent); }
+.colorpop { position: fixed; z-index: 60; padding: 8px;
+  background: var(--color-surface); border: 1px solid var(--color-divider); }
+.colorpop[hidden] { display: none; }
+.cp-grid { display: grid; grid-template-columns: repeat(5, 22px); gap: 4px; }
+.cp-sw { width: 22px; height: 22px; padding: 0; cursor: pointer;
+  border: 1px solid var(--color-divider); }
+.cp-sw:hover { border-color: var(--color-accent); }
+.cp-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+.cp-hex { width: 88px; font-variant-numeric: tabular-nums; }
+.cp-hex.bad { border-color: var(--color-accent); color: var(--color-accent); }
+
+/* — D1 folder picker — */
+.pickrow { display: flex; gap: 6px; align-items: center; }
+.pickrow .input { flex: 1; min-width: 0; }
+.pickrow .btn { flex: none; padding-inline: 10px; }
+/* D24: the crumb is an editable path field now (Enter navigates), so it needs
+   the full row and the input's own box — word-break is meaningless on one. */
+.crumb { font-size: 11px; font-family: var(--font-body);
+  color: var(--color-neutral-700); width: 100%; margin-bottom: 6px; }
+.dirlist { max-height: 40vh; overflow-y: auto;
+  border: 1px solid var(--color-divider); }
+.dirrow { display: block; width: 100%; text-align: left; cursor: pointer;
+  padding: 5px 8px; font-size: 13px; background: none; border: 0;
+  color: var(--color-text); }
+.dirrow:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+/* D18: file mode (the external-tool command picker) — files read quieter
+   than folders, which are the thing you navigate. */
+.dirrow.filerow { color: var(--color-neutral-700); font-family: var(--font-mono, monospace);
+  font-size: 12px; }
+.sheet .hint.err { color: var(--color-accent); }
+
+/* — D7 external-tool editor — */
+/* D18: one row per tool, auto-saved, with its own error line under it */
+.owrow { display: grid; gap: 6px; align-items: center; padding: 3px 0;
+  grid-template-columns: 84px minmax(0, 1fr) auto auto; }
+.owrow .ow-ext { width: 84px; flex: none; }
+.owrow .input { min-width: 0; }
+.owrow .ow-cmd { min-width: 0; }
+.owrow .ow-rowerr { grid-column: 1 / -1; padding: 0; margin: 0; }
+.owrow .ow-rowerr:empty { display: none; }
+.owrow-err .input { border-color: var(--color-accent); }
+.oactions { display: flex; align-items: center; gap: 10px; padding-top: 8px; }

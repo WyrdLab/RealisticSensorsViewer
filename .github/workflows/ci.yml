@@ -1,0 +1,44 @@
+# rsviewer's suite and its gates in hosted CI (testbed plan 2.4 step 1), as AGENTS.md rule 2 runs them: pytest (with
+# tests/js under node, which the runner has), the mypy gate, and the lint gate (ruff and pydoclint on src/). The
+# tools are pinned in the lock's dev group, which uv installs by default. rsforge is checked out beside rsviewer, as the testbed lays them out:
+# 36 tests read it from the sibling checkout (src/rsviewer/adapter.py _sibling_roots looks in the checkout's parent
+# folder), so each checkout gets its own folder in the workspace and every step runs in rsviewer's.
+# TODO(2.4 step 6): call the org's reusable scan workflow once the org exists
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: RealisticSensorsViewer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: RealisticSensorsViewer
+          lfs: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/RealisticSensorsForge
+          path: RealisticSensorsForge
+          lfs: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          working-directory: RealisticSensorsViewer
+      - name: Sync
+        run: uv sync --locked --python 3.12
+      - name: pytest
+        run: uv run --locked pytest -q
+      - name: mypy gate
+        run: uv run --locked mypy
+      - name: ruff
+        run: uv run --locked ruff check src
+      - name: pydoclint
+        run: uv run --locked pydoclint src

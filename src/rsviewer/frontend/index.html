@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rsviewer</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header id="appbar">
+    <span class="brand">rs<em>viewer</em></span>
+    <span class="meta" id="appbar-meta"></span>
+    <!-- P14: the budget meter speaks the wave-3 dot language — invisible is
+         the healthy state. From the round-5 server test: an element that repaints at playback
+         rate IS the flicker, so no number lives here; Settings carries it. -->
+    <span class="mdot" id="mem-dot" hidden></span>
+    <span class="actions" id="appbar-actions"></span>
+  </header>
+  <div id="layout">
+    <main id="center">
+      <div id="grid-toolbar"></div>
+      <div id="grid"></div>
+      <div id="grid-strip"></div>
+      <div id="transport"></div>
+    </main>
+    <!-- D15: ONE tabbed rail. The bodies keep the old container ids so the
+         session / inspector renderers and their focused-input guards are
+         untouched by the merge. -->
+    <aside id="rail">
+      <div id="rail-resize"
+        title="drag to resize the rail · double-click to collapse"></div>
+      <div id="rail-tabs"></div>
+      <div id="rail-bodies">
+        <div id="session-rail" class="railbody"></div>
+        <div id="inspector-rail" class="railbody"></div>
+        <div id="log-rail" class="railbody"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div id="overlay-root"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
