@@ -25,7 +25,8 @@ def test_frontend_logic_under_node():
     # cwd is the test dir: `node --test` AUTO-DISCOVERS `*.test.mjs` there,
     # while passing the directory as an argument makes node try to import it
     # as a module. Discovery also means a new test file needs no wiring here.
-    r = subprocess.run(["node", "--test"], capture_output=True, text=True,
+    # The reporter is named: without a terminal, Node 22 prints tap ("# fail 0") and newer ones spec ("ℹ fail 0").
+    r = subprocess.run(["node", "--test", "--test-reporter=tap"], capture_output=True, text=True,
                        cwd=JS_TESTS, timeout=120)
     assert r.returncode == 0, r.stdout[-4000:] + r.stderr[-2000:]
     # a harness that silently ran zero tests would pass forever
